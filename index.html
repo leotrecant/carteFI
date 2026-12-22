@@ -29,6 +29,8 @@ h1{font-size:26px;letter-spacing:.3px}
 .step .go{display:block;background:#fff;color:#211848;border-radius:12px;padding:12px;font-weight:700;text-decoration:none;font-size:15px}
 .step .s{font-size:12px;opacity:.85;margin-top:8px}
 .fixed .step{position:fixed;left:20px;right:20px;bottom:calc(28vh + 6px);z-index:10;max-width:400px;margin:0 auto}
+.fixed.top .step{bottom:auto;top:96px;padding-top:8px}
+.top .chev{margin:0 0 4px}.top .chev span{transform:rotate(-135deg);margin:-3px auto 0}
 .chev{height:24px;margin-top:6px}
 .chev span{display:block;width:12px;height:12px;margin:-3px auto 0;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg);animation:c 1.2s infinite;opacity:.3}
 .chev span:nth-child(2){animation-delay:.2s}
@@ -54,16 +56,20 @@ if(/Android/i.test(navigator.userAgent)){
   const card=document.querySelector('.card'), step=document.getElementById('step');
   let t;
   const VCF='leo-trecant.vcf';
+  const BOTTOM=/SamsungBrowser|Firefox/i.test(navigator.userAgent);
+  const POS=BOTTOM?'en bas':'en haut';
+  const BTN=BOTTOM?'« Ouvrir le fichier »':'« Ouvrir »';
   function intro(){
     card.className='card on';
-    step.innerHTML='<div class="t">Ajout en 2 étapes</div><ol><li>Touchez <b>Télécharger la fiche</b></li><li>Un message apparaît en bas : touchez vite <b>« Ouvrir le fichier »</b></li></ol><a class="go" href="'+VCF+'">Télécharger la fiche</a>';
+    step.innerHTML='<div class="t">Ajout en 2 étapes</div><ol><li>Touchez <b>Télécharger la fiche</b></li><li>Un message apparaît '+POS+' de l’écran : touchez vite <b>'+BTN+'</b></li></ol><a class="go" href="'+VCF+'">Télécharger la fiche</a>';
     step.querySelector('.go').onclick=wait;
   }
   function wait(){
     clearTimeout(t);
     setTimeout(()=>{
-      card.className='card on fixed';
-      step.innerHTML='<div class="t">Touchez « Ouvrir le fichier »</div><div class="chev"><span></span><span></span></div>';
+      card.className='card on fixed'+(BOTTOM?'':' top');
+      const ch='<div class="chev"><span></span><span></span></div>', tx='<div class="t">Touchez '+BTN+'</div>';
+      step.innerHTML=BOTTOM?tx+ch:ch+tx;
       t=setTimeout(retry,6000);
     },300);
   }
